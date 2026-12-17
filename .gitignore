@@ -1,0 +1,10 @@
+tools/praat/
+dist/
+obj/setup/
+installer/payload.bin
+installer/voicelab_preview.png
+/.vs/
+/obj/
+/bin/*
+!/bin/demo_180Hz.wav
+*.vcxproj.user

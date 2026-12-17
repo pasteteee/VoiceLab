@@ -1,0 +1,93 @@
+:root {
+  --bg: #f6f5f2; --card: #ffffff; --line: #e5e3de; --ink: #202328; --muted: #6c7076;
+  --faint: #a5a8ac; --accent: #146c80; --accent-dark: #0e5c6e; --accent-soft: #e1eff2;
+  --rec: #d44842; --good: #348a58; --warn: #cc9224; --soft: #f1f0ec;
+}
+@page { size: A4; margin: 18mm 17mm 20mm 17mm;
+  @bottom-left { content: "Voice Lab · руководство пользователя"; font: 8.5pt "Segoe UI", sans-serif; color: #a5a8ac; }
+  @bottom-right { content: counter(page); font: 600 9pt "Segoe UI", sans-serif; color: #146c80; }
+}
+@page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 10.5pt/1.55 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #fff; }
+
+/* ---------- cover ---------- */
+.cover { page: cover; position: relative; width: 210mm; height: 297mm; overflow: hidden; break-after: page;
+  background: linear-gradient(180deg, #e1eff2 0%, #f6f5f2 46%, #ffffff 100%); }
+.cover .waves { position: absolute; left: 0; right: 0; top: 118mm; width: 100%; height: 70mm; }
+.cover .icon { position: absolute; left: 22mm; top: 34mm; width: 40mm; height: 40mm; border-radius: 10mm;
+  box-shadow: 0 6mm 14mm rgba(14, 60, 72, .22); }
+.cover h1 { position: absolute; left: 22mm; top: 84mm; margin: 0; font: 600 44pt/1.05 "Segoe UI Semibold", "Segoe UI", sans-serif; letter-spacing: -.5pt; }
+.cover .lead { position: absolute; left: 22mm; top: 104mm; margin: 0; font-size: 15pt; color: var(--muted); }
+.cover .shot { position: absolute; left: 22mm; right: 22mm; top: 166mm; border-radius: 4mm; overflow: hidden;
+  box-shadow: 0 4mm 14mm rgba(0, 0, 0, .14); border: 1px solid var(--line); }
+.cover .shot img { display: block; width: 100%; }
+.cover .meta { position: absolute; left: 22mm; bottom: 14mm; font-size: 9pt; color: var(--faint); }
+
+/* ---------- headings & text ---------- */
+h2 { font: 600 21pt/1.15 "Segoe UI Semibold", "Segoe UI", sans-serif; margin: 0 0 4mm; color: var(--ink);
+  break-before: auto; margin-top: 10mm; break-after: avoid; }
+h2.pb { break-before: page; margin-top: 0; }
+h2 .num { display: inline-block; min-width: 11mm; height: 11mm; margin-right: 3mm; border-radius: 3mm; vertical-align: 1.5mm;
+  background: var(--accent); color: #fff; font-size: 13pt; line-height: 11mm; text-align: center; }
+h2.keep { break-before: auto; margin-top: 9mm; }
+h3 { font: 600 13pt/1.3 "Segoe UI Semibold", "Segoe UI", sans-serif; margin: 6mm 0 2mm; color: var(--accent-dark); break-after: avoid; }
+p { margin: 0 0 2.6mm; }
+.intro { font-size: 11.5pt; color: var(--muted); margin-bottom: 5mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin-bottom: 1.2mm; }
+code { font: 9.5pt Consolas, monospace; background: var(--soft); padding: .3mm 1.2mm; border-radius: 1mm; }
+kbd { display: inline-block; min-width: 6mm; padding: 0 1.6mm; border: 1px solid var(--line); border-bottom-width: 2px;
+  border-radius: 1.4mm; background: #fff; font: 600 8.8pt "Segoe UI", sans-serif; text-align: center; line-height: 1.6; }
+.ui { color: var(--accent-dark); font-weight: 600; white-space: nowrap; }
+
+/* ---------- figures ---------- */
+figure { margin: 4mm 0 5mm; break-inside: avoid; }
+figure .frame { position: relative; border: 1px solid var(--line); border-radius: 3mm; overflow: hidden; background: var(--bg);
+  box-shadow: 0 1.5mm 5mm rgba(0, 0, 0, .07); }
+figure img { display: block; width: 100%; }
+figure.narrow { width: 72%; margin-left: auto; margin-right: auto; }
+figure.half { width: 48%; display: inline-block; vertical-align: top; margin-right: 3%; }
+figure.half:last-child { margin-right: 0; }
+figcaption { margin-top: 2mm; font-size: 9pt; color: var(--muted); }
+figcaption b { color: var(--ink); font-weight: 600; }
+.pin { position: absolute; width: 7mm; height: 7mm; margin: -3.5mm 0 0 -3.5mm; border-radius: 50%; background: var(--rec);
+  color: #fff; font: 700 10pt/7mm "Segoe UI", sans-serif; text-align: center; box-shadow: 0 0 0 1mm rgba(255, 255, 255, .9); }
+
+/* ---------- blocks ---------- */
+.note { margin: 4mm 0; padding: 3.5mm 4.5mm 3.5mm 13mm; border-radius: 3mm; position: relative; break-inside: avoid; background: var(--accent-soft); }
+.note::before { content: "i"; position: absolute; left: 4mm; top: 3.6mm; width: 6mm; height: 6mm; border-radius: 50%;
+  background: var(--accent); color: #fff; font: 700 9pt/6mm Georgia, serif; text-align: center; }
+.note.warn { background: #fbf1df; }
+.note.warn::before { content: "!"; background: var(--warn); font-family: "Segoe UI", sans-serif; }
+.note p:last-child { margin: 0; }
+.legend { counter-reset: n; list-style: none; padding: 0; columns: 2; column-gap: 8mm; }
+.legend li { position: relative; padding-left: 9mm; break-inside: avoid; }
+.legend li::before { counter-increment: n; content: counter(n); position: absolute; left: 0; top: .3mm; width: 6mm; height: 6mm;
+  border-radius: 50%; background: var(--rec); color: #fff; font: 700 8.5pt/6mm "Segoe UI", sans-serif; text-align: center; }
+.steps { counter-reset: s; list-style: none; padding: 0; }
+.steps > li { position: relative; padding: 0 0 2mm 11mm; }
+.steps > li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 0; width: 7mm; height: 7mm;
+  border-radius: 2mm; background: var(--accent-soft); color: var(--accent-dark); font: 700 10pt/7mm "Segoe UI", sans-serif; text-align: center; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin: 3mm 0 4mm; }
+.tile { background: var(--bg); border-radius: 3mm; padding: 3.5mm 4mm; break-inside: avoid; }
+.tile h4 { margin: 0 0 1.2mm; font: 600 10.5pt "Segoe UI Semibold", "Segoe UI", sans-serif; }
+.tile p { margin: 0; font-size: 9.6pt; color: #3b3f45; }
+.scale { height: 4mm; border-radius: 2mm; margin: 2mm 0 1mm;
+  background: linear-gradient(90deg, #040412, #1f0c48, #550f6d, #88226a, #ba3655, #e35933, #f98c0a, #f9c932, #fcffa4); }
+.scale-labels { display: flex; justify-content: space-between; font-size: 8.5pt; color: var(--muted); }
+
+table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 9.8pt; break-inside: auto; }
+th { text-align: left; font-weight: 600; color: var(--muted); font-size: 8.8pt; text-transform: uppercase; letter-spacing: .3pt;
+  border-bottom: 1.5px solid var(--line); padding: 1.8mm 2mm; }
+td { border-bottom: 1px solid var(--line); padding: 2mm; vertical-align: top; }
+tr { break-inside: avoid; }
+td:first-child { white-space: nowrap; width: 34%; }
+
+/* ---------- contents ---------- */
+.toc { list-style: none; padding: 0; margin: 6mm 0 0; }
+.toc li { display: flex; align-items: baseline; gap: 3mm; padding: 2.6mm 0; border-bottom: 1px solid var(--line); font-size: 12pt; }
+.toc .n { width: 9mm; color: var(--accent); font-weight: 700; }
+.toc .d { color: var(--muted); font-size: 9.5pt; margin-left: auto; text-align: right; }
+.toc a { color: inherit; text-decoration: none; }
